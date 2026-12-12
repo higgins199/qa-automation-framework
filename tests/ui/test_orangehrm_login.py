@@ -21,6 +21,7 @@ def test_invalid_login(page: Page):
 
 def login_as_admin(page: Page):
     login(page, "Admin", "admin123")
+    expect(page).to_have_url(website + "/web/index.php/dashboard/index")
 
 
 def test_open_pim_page(page: Page):
@@ -37,3 +38,12 @@ def test_open_admin_page(page: Page):
 def test_empty_login(page: Page):
     login(page, "", "")
     expect(page.locator(".oxd-input-field-error-message").first).to_have_text("Required")
+
+
+def test_add_employee(page: Page):
+    login_as_admin(page)
+    page.goto(website + "/web/index.php/pim/addEmployee")
+    page.fill("input[name='firstName']", "Ibrahim")
+    page.fill("input[name='lastName']", "Tester")
+    page.click("button[type='submit']")
+    expect(page.get_by_text("Successfully Saved").first).to_be_visible()
