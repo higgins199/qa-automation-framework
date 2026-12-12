@@ -18,3 +18,22 @@ def test_valid_login(page: Page):
 def test_invalid_login(page: Page):
     login(page, "Admin", "wrong_password")
     expect(page.locator(".oxd-alert-content-text")).to_have_text("Invalid credentials")
+
+def login_as_admin(page: Page):
+    login(page, "Admin", "admin123")
+
+
+def test_open_pim_page(page: Page):
+    login_as_admin(page)
+    page.get_by_role("link", name="PIM").click()
+    expect(page).to_have_url(website + "/web/index.php/pim/viewEmployeeList")
+
+
+def test_open_admin_page(page: Page):
+    login_as_admin(page)
+    page.get_by_role("link", name="Admin").click()
+    expect(page).to_have_url(website + "/web/index.php/admin/viewSystemUsers")
+
+def test_empty_login(page: Page):
+    login(page, "", "")
+    expect(page.locator(".oxd-input-field-error-message").first).to_have_text("Required")
