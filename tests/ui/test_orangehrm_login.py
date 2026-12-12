@@ -47,3 +47,10 @@ def test_add_employee(page: Page):
     page.fill("input[name='lastName']", "Tester")
     page.click("button[type='submit']")
     expect(page.get_by_text("Successfully Saved").first).to_be_visible()
+
+def test_add_employee_without_first_name(page: Page):
+    login_as_admin(page)
+    page.goto(website + "/web/index.php/pim/addEmployee")
+    page.fill("input[name='lastName']", "Tester")
+    page.click("button[type='submit']")
+    expect(page.locator(".oxd-input-field-error-message").first).to_have_text("Required")
