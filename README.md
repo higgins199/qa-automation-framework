@@ -1,4 +1,5 @@
 # QA Automation Framework
+![Tests](https://github.com/higgins199/qa-automation-framework/actions/workflows/tests.yml/badge.svg)
 
 Automated UI tests written with Python, Playwright and pytest.
 
