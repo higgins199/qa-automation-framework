@@ -56,3 +56,7 @@ def test_delete_booking_without_login_is_refused():
 
     response = requests.delete(BASE_URL + "/booking/" + str(booking_id), timeout=30)
     assert response.status_code == 403
+
+def test_get_booking_with_id_zero():
+    response = requests.get(BASE_URL + "/booking/0", timeout=30)
+    assert response.status_code == 404
