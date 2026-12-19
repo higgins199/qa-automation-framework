@@ -13,6 +13,12 @@ def test_get_missing_booking():
     response = requests.get(BASE_URL + "/booking/999999999", timeout=30)
     assert response.status_code == 404
 
+
+def test_wrong_address_returns_404():
+    response = requests.get(BASE_URL + "/lol", timeout=30)
+    assert response.status_code == 404
+
+
 def new_booking_data(firstname):
     return {
         "firstname": firstname,
